@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: hoangho-arcade
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node build
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: API_URL
+        sync: false # e.g. https://hoangho-arcade-api.onrender.com
+      - key: ORIGIN
+        sync: false # e.g. https://hoangho-arcade.onrender.com
